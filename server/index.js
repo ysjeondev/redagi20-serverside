@@ -134,7 +134,7 @@ app.get('/posts/:id', async (req, res) => {
 // ====================================================
 
 app.get(
-    ['/users', '/red', '/blue'],
+     ['/users', '/users/:id', '/red', '/blue'],
     async (req, res) => {
 
         try {
