@@ -4,6 +4,7 @@ process.env.NODE_ENV = 'production';
 const paths = require('./paths');
 const nodeExternals = require('webpack-node-externals');
 
+
 module.exports = {
     mode: 'production',
 
@@ -30,6 +31,11 @@ module.exports = {
                 options: {
                     presets: [
                         require.resolve('babel-preset-react-app'),
+                    ],
+                    // [20.5 추가]
+                    // 서버에서도 Loadable 컴포넌트를 변환한다.
+                    plugins: [
+                        require.resolve('@loadable/babel-plugin'),
                     ],
                 },
             },

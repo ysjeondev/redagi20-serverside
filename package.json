@@ -4,6 +4,8 @@
   "private": true,
   "dependencies": {
     "@babel/core": "^7.16.0",
+    "@loadable/component": "5",
+    "@loadable/server": "5",
     "@pmmmwh/react-refresh-webpack-plugin": "^0.5.3",
     "@svgr/webpack": "^5.5.0",
     "axios": "^1.21.1",
@@ -144,6 +146,8 @@
     ]
   },
   "devDependencies": {
+    "@loadable/babel-plugin": "5",
+    "@loadable/webpack-plugin": "5",
     "webpack-cli": "4"
   }
 }

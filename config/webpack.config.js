@@ -3,6 +3,8 @@
 const fs = require('fs');
 const path = require('path');
 const webpack = require('webpack');
+// [20.5 추가] SSR 코드 스플리팅용 플러그인
+const LoadablePlugin = require('@loadable/webpack-plugin');
 const resolve = require('resolve');
 const HtmlWebpackPlugin = require('html-webpack-plugin');
 const CaseSensitivePathsPlugin = require('case-sensitive-paths-webpack-plugin');
@@ -420,11 +422,15 @@ module.exports = function (webpackEnv) {
                   ],
                 ],
                 
-                plugins: [
-                  isEnvDevelopment &&
-                    shouldUseReactRefresh &&
-                    require.resolve('react-refresh/babel'),
-                ].filter(Boolean),
+              plugins: [
+              // [20.5 추가] Loadable 컴포넌트의 SSR용 정보 생성
+              require.resolve('@loadable/babel-plugin'),
+              // 기존 React Fast Refresh 기능 유지
+              isEnvDevelopment &&
+              shouldUseReactRefresh &&
+              require.resolve('react-refresh/babel'),
+            ].filter(Boolean),
+
                 // This is a feature of `babel-loader` for webpack (not Babel itself).
                 // It enables caching results in ./node_modules/.cache/babel-loader/
                 // directory for faster rebuilds.
@@ -562,9 +568,17 @@ module.exports = function (webpackEnv) {
         },
       ].filter(Boolean),
     },
+
     plugins: [
+      // [20.5 추가]
+      // 프로덕션 빌드 시 청크 정보 파일 생성
+      isEnvProduction && new LoadablePlugin({
+        filename: 'loadable-stats.json',
+      }),
+      // 기존 HTML 생성 플러그인 유지
       // Generates an `index.html` file with the <script> injected.
       new HtmlWebpackPlugin(
+
         Object.assign(
           {},
           {
